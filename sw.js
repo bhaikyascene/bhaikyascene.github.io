@@ -2,7 +2,7 @@
    The page itself: network first, so a new day's stories show up when online,
    with the saved copy used offline. App files: cache first. Fonts: saved copy
    first, refreshed in the background. Bump VERSION to clear old caches. */
-const VERSION = 'bks-20261219-5fcc7d30';
+const VERSION = 'bks-20261220-ea2d5169';
 const APP = VERSION + '-app';
 const FONTS = 'bks-fonts-v1';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png',
