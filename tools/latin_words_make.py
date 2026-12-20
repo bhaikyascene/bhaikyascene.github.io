@@ -15,7 +15,7 @@ DEV={'donkey':'डॉन्की','x':'एक्स','youtube':'यूट्य
 'galaxy':'गैलेक्सी','india':'इन्डिया','home':'होम','wifi':'वाईफ़ाई',
 'kerala':'केरला','riding':'राइडिंग','a':'ए','enthusiast':'एन्थूज़ियास्ट','in':'इन','of':'ऑफ़','bombay':'बॉम्बे','just':'जस्ट',
 'things':'थिंग्स','raja':'राजा','svanberg':'स्वानबर्ग','undercoveroliviaa':'अन्डरकवर ओलिविया',
-'gaphel':'गाफेल','tsering':'छेरिंग','thevoiceofvarsha':'द वॉइस ऑफ़ वर्षा','iampriyankadey':'आई एम प्रियंका डे','assam':'असम','enquiry':'इन्क्वायरी','iit':'आईआईटी','the':'द','ai':'एआई','waitformine':'वेट फ़ॉर माइन'}
+'gaphel':'गाफेल','tsering':'छेरिंग','thevoiceofvarsha':'द वॉइस ऑफ़ वर्षा','iampriyankadey':'आई एम प्रियंका डे','assam':'असम','enquiry':'इन्क्वायरी','iit':'आईआईटी','the':'द','ai':'एआई','waitformine':'वेट फ़ॉर माइन','kbc':'केबीसी','ians':'आईएएनएस','gen':'जेन','z':'ज़ी','act':'ऐक्ट'}
 SC={'bn':S.BENGALI,'as':S.BENGALI,'gu':S.GUJARATI,'pa':S.GURMUKHI,'or':S.ORIYA,'ta':S.TAMIL,'kn':S.KANNADA,'ml':S.MALAYALAM}
 CONS=set('कखगघङचछजझञटठडढणतथदधनपफबभमयरलवशषसहळ')
 def conv(w,l):
