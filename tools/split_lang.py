@@ -39,6 +39,22 @@ def split(s, site):
     s = s[:a] + START + '\n' + rows + ',\n' + END + '\nconst LANGV=' + json.dumps(ver) + ';' + s[b + len(END):]
     return s, 'split %d stories into %d language files' % (len(S), len(per))
 
+def merge(s, langdir):
+    """Put translations kept beside the source page (lang/<code>.json, see split_source.py) back
+    into each story's t field, so the rest of the build works as before."""
+    files = sorted(pathlib.Path(langdir).glob('*.json'))
+    if not files: return s, 'no language files beside the source page'
+    a = s.find(START); b = s.find(END, a)
+    S = json.loads('[' + s[a + len(START):b].strip().rstrip(',') + ']')
+    n = 0
+    for f in files:
+        tr = json.loads(f.read_text(encoding='utf-8'))
+        for st in S:
+            if st['id'] in tr: st.setdefault('t', {})[f.stem] = tr[st['id']]; n += 1
+    rows = ',\n'.join(json.dumps(x, ensure_ascii=False, separators=(',', ':')) for x in S)
+    s = s[:a] + START + '\n' + rows + ',\n' + END + s[b + len(END):]
+    return s, 'read %d translations from %d language files' % (n, len(files))
+
 if __name__ == '__main__':
     if len(sys.argv) != 2: sys.exit(__doc__)
     p = pathlib.Path(sys.argv[1]) / 'index.html'

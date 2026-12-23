@@ -74,6 +74,11 @@ TAIL = '''<script id="pwa-js">
 
 def build(src, out):
     s = pathlib.Path(src).read_text(encoding='utf-8')
+    # the source page may keep its translations beside it, in lang/<code>.json (split_source.py)
+    import importlib.util as _iu
+    _sp = _iu.spec_from_file_location('split_lang', pathlib.Path(__file__).resolve().parent / 'split_lang.py')
+    _sl = _iu.module_from_spec(_sp); _sp.loader.exec_module(_sl)
+    s, _note = _sl.merge(s, pathlib.Path(src).resolve().parent / 'lang')
     notes = []
     def sub(pattern, repl, label, count=1, flags=0, required=True):
         nonlocal s
