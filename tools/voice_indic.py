@@ -129,9 +129,21 @@ class Engine:
         text = re.sub(r'([.!?।])[\s.!?।]*[.!?।]', r'\1', text)   # "!!!" and the like: one mark
         sents = [x.strip() for x in re.split(r'(?<=[.!?।])\s+', text) if sum(c.isalpha() for c in x) >= 2]   # never punctuation alone
         sr = self.s.output_sample_rate; gap = np.zeros(int(sr * GAP), dtype=np.float32)
-        out = []
+        joined = []   # a piece of one or two words (a short quote like "Excuse me.") trips the model: join it to the one before
         for x in sents:
-            out += [np.array(self.s.tts(x, speaker_name=VOICES[self.lang]['spk']), dtype=np.float32), gap]
+            if joined and len(x.split()) < 3: joined[-1] += ' ' + x
+            else: joined.append(x)
+        if len(joined) > 1 and len(joined[0].split()) < 3: joined[1] = joined.pop(0) + ' ' + joined[0]
+        out = []
+        for x in joined:
+            a = None
+            for y in (x, re.sub(r'\s+', ' ', re.sub(r'[()\[\]"“”‘’\'?!.:;—–]+', ' ', x)).strip() + '.'):   # then once without its quotes and marks
+                try: a = self.s.tts(y, speaker_name=VOICES[self.lang]['spk']); break
+                except RuntimeError: pass
+            if a is None:
+                print('  piece skipped: %s' % x[:60], flush=True); continue
+            out += [np.array(a, dtype=np.float32), gap]
+        if not out: raise RuntimeError('no piece could be voiced')
         sf.write(path, np.concatenate(out[:-1]), sr)
 
     def mp3(self, text, out):
