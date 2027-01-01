@@ -81,7 +81,7 @@ def normalize(text, lang):
         v = int(a); h = g(HUNDRED, lang)
         if h is not None and 1100 <= v <= 1999 and v % 100 and not b:   # years: nineteen hundred eighty four
             s = n2w(v // 100) + h + n2w(v % 100)
-        else: s = n2w(v) if len(a) < 13 else ' '.join(n2w(int(c)) for c in a)
+        else: s = n2w(v) if len(a) <= 9 else ' '.join(n2w(int(c)) for c in a)   # the library fails past 9 digits
         if b: s += ' ' + g(W['point'], lang) + ' ' + ' '.join(n2w(int(c)) for c in b)
         return ' ' + s + ' '
     t = re.sub(r'(\d+)(?:\.(\d+))?', num, t)
